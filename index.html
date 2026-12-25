@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+<title>Боковой свет. Приёмка квартиры в новостройке</title>
+<meta name="description" content="Проверяем квартиру до подписания акта: стены, пол, окна, электрику. Вы получаете список недостатков с фото.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="note">Учебный сайт. Такой компании нет, настоящие данные в форму не вводите.</p>
+
+<header class="top">
+  <a class="brand" href="#wall">Боковой свет</a>
+  <nav><a href="#check">Что проверяем</a><a href="#day">Как проходит</a><a href="#form">Заявка</a></nav>
+</header>
+
+<main>
+<section class="wall" id="wall" aria-label="Стена новой квартиры, которую можно осветить фонарём">
+  <canvas id="plaster" aria-hidden="true"></canvas>
+  <div id="stickers"></div>
+  <div class="say">
+    <h1>Днём стена ровная. Посветите вдоль неё</h1>
+    <p>Проверим вашу квартиру до того, как вы подпишете акт с застройщиком.</p>
+    <a class="btn" href="#form">Выбрать дату приёмки</a>
+  </div>
+  <div class="torch">
+    <p id="found" role="status">Ведите фонарём по стене</p>
+    <div id="spots"></div>
+  </div>
+</section>
+
+<section class="check" id="check">
+  <h2>Что проверяем и чем</h2>
+  <dl>
+    <div><dt>Стены и потолок</dt><dd>Фонарь вдоль поверхности, двухметровая рейка, угольник. Ищем бугры, трещины и заваленные углы.</dd></div>
+    <div><dt>Пол</dt><dd>Рейка и простукивание стяжки. Глухой звук подсказывает пустоту под слоем.</dd></div>
+    <div><dt>Окна и балкон</dt><dd>Каждая створка, уплотнитель, царапины на стекле. Зимой добавляем тепловизор: он показывает, откуда дует.</dd></div>
+    <div><dt>Электрика</dt><dd>Все розетки, выключатели и автоматы в щитке. Проверяем, что подписи на щитке верные.</dd></div>
+    <div><dt>Вода и вентиляция</dt><dd>Стыки труб под нагрузкой, уклон стоков, тяга в кухне и санузле.</dd></div>
+    <div><dt>Документы</dt><dd>Площадь и отделку сверяем с вашим договором. Договор возьмите с собой.</dd></div>
+  </dl>
+</section>
+
+<section class="day" id="day">
+  <h2>День приёмки</h2>
+  <ol>
+    <li><h3>Встречаемся у подъезда</h3><p>Вы, представитель застройщика и наш приёмщик. Ключи и акт пока у застройщика.</p></li>
+    <li><h3>Идём по комнатам</h3><p>На каждый недостаток клеим стикер и делаем фото. Вы видите всё своими глазами.</p></li>
+    <li><h3>Записываем в акт осмотра</h3><p>Каждый стикер становится строкой: где, что и насколько отклоняется.</p></li>
+    <li><h3>Вы решаете</h3><p>Подписывать сейчас или ждать устранения. Мы объясняем, что серьёзно, а что можно поправить за вечер.</p></li>
+  </ol>
+</section>
+
+<section class="ask" id="form">
+  <div>
+    <h2>Когда у вас приёмка?</h2>
+    <p>Дату назначает застройщик. Если её ещё нет, оставьте поле пустым.</p>
+  </div>
+  <form autocomplete="off" novalidate>
+    <label for="name">Как к вам обращаться</label>
+    <input id="name" maxlength="60" required>
+    <label for="phone">Телефон</label>
+    <input id="phone" type="tel" inputmode="tel" maxlength="20" placeholder="+7 900 000-00-00" required>
+    <label for="house">Дом или жилой комплекс <span>(необязательно)</span></label>
+    <input id="house" maxlength="120">
+    <label for="date">Дата приёмки</label>
+    <input id="date" type="date">
+    <p id="error" role="alert"></p>
+    <button class="btn" type="submit" aria-describedby="privacy" aria-controls="draft">Подготовить заявку</button>
+    <p class="hint" id="privacy">Сайт сам ничего не отправляет и не хранит. Вы увидите текст заявки и сможете отправить его сами.</p>
+    <noscript>Для подготовки текста включите JavaScript.</noscript>
+    <div id="draft" hidden>
+      <h3 tabindex="-1">Текст заявки</h3>
+      <p id="message"></p>
+      <div class="actions">
+        <a class="btn" id="telegram" target="_blank" rel="noopener noreferrer">Открыть Telegram</a>
+        <button class="btn" id="copy" type="button">Скопировать текст</button>
+      </div>
+      <p class="hint" id="copy-status" role="status"></p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer><p>Боковой свет, учебный проект курса.</p></footer>
+<script src="main.js"></script>
+</body>
+</html>
